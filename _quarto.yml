@@ -8,7 +8,10 @@ project:
 website:
   title: "Representation & Electoral Systems"
   navbar:
+    title: false
     left:
+      - href: index.qmd
+        text: About
       - href: people.qmd
         text: People
       - href: events.qmd
@@ -29,7 +32,7 @@ format:
       - cosmo
       - theme.scss
     css: styles.css
-    toc: true
-    toc-title: "On this page"
+    # Keep pages focused on their content; section navigation is intentionally omitted.
+    toc: false
     smooth-scroll: true
     link-external-newwindow: true

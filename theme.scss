@@ -1,43 +1,34 @@
 /*-- scss:defaults --*/
 
-// Web fonts — a mature, scholarly pairing:
-//   Source Serif 4 for headings, Source Sans 3 for body text.
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap');
+// Original warm teal palette, with teal replacing the former gold accent.
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap');
 
-// ---- Color palette (warm, Openscapes-inspired — no blue) ----------------
-$teal-dk:   #084c50;   // deep teal — navbar / footer / headings
-$teal:      #0c6a70;   // primary teal — links, buttons, table headers
-$accent:    #c08a2e;   // muted gold — highlights, hover
-$ink:       #2c2a27;   // warm near-black body text
-$muted:     #6c675f;   // secondary text
-$cream:     #fbf8f3;   // warm page background
-$tint:      #f3ede3;   // warm section background
-$hairline:  #e7ded1;   // warm hairline borders
+$green:      #0c6a70;
+$green-dark: #084c50;
+$ink:        #2c2a27;
+$muted:      #6c675f;
+$hairline:   #e7ded1;
+$paper:      #fbf8f3;
+$tint:       #f3ede3;
 
-// ---- Bootstrap variable overrides --------------------------------------
-$body-color:            $ink;
-$body-bg:               $cream;
-$link-color:            $teal;
-$link-hover-color:      $accent;
-
-$font-family-sans-serif: 'Source Sans 3', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-$headings-font-family:   'Source Serif 4', Georgia, 'Times New Roman', serif;
-$headings-font-weight:   600;
-$headings-color:         $teal-dk;
-$font-size-base:         1.05rem;
-$line-height-base:       1.7;
-
-$navbar-bg:  $teal;
-$navbar-fg:  rgba(#ffffff, 0.9);
-$navbar-hl:  #ffffff;
-
-$border-radius:      0.5rem;
-$border-radius-lg:   0.75rem;
+$body-color: $ink;
+$body-bg: $paper;
+$link-color: $green;
+$link-hover-color: $green-dark;
+$font-family-sans-serif: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+$headings-font-weight: 400;
+$headings-color: $ink;
+$font-size-base: 1rem;
+$line-height-base: 1.6;
+$navbar-bg: $paper;
+$navbar-fg: $ink;
+$navbar-hl: $green;
+$border-radius: 0;
+$border-radius-lg: 0;
 $table-border-color: $hairline;
-
-$footer-bg: $teal-dk;
-$footer-fg: rgba(#ffffff, 0.85);
-
+$footer-bg: $paper;
+$footer-fg: $muted;
 
 /*-- scss:rules --*/
 
@@ -46,320 +37,278 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-// ---- Navbar -------------------------------------------------------------
+// Match the reference header while allowing its contents to use the full viewport.
 .navbar {
-  background: linear-gradient(90deg, $teal-dk 0%, $teal 100%) !important;
-  box-shadow: 0 2px 14px rgba($teal-dk, 0.20);
-  border: none;
-  padding-top: 0.6rem;
-  padding-bottom: 0.6rem;
+  background: $paper !important;
+  border-bottom: 1px solid $hairline;
+  box-shadow: none;
+  padding: 0;
 }
 
-.navbar .navbar-brand {
-  font-family: 'Source Serif 4', Georgia, serif;
-  font-weight: 700;
-  font-size: 1.1rem;
-  letter-spacing: 0.2px;
-  color: #ffffff !important;
+// Quarto's headroom behavior normally hides the fixed header while scrolling.
+// Keep the navigation available at all times instead.
+#quarto-header,
+#quarto-header.headroom--unpinned,
+#quarto-header.headroom--pinned {
+  transform: none !important;
 }
 
-// Push the nav tabs to the right, keeping the brand on the left
+.navbar .navbar-container {
+  max-width: none;
+  width: 100%;
+  min-height: 72px;
+  margin: 0 auto;
+  padding-left: clamp(30px, 5vw, 90px);
+  padding-right: clamp(30px, 5vw, 90px);
+}
+
 .navbar .navbar-nav {
-  margin-left: auto;
+  margin-left: auto !important;
+  margin-right: 0 !important;
 }
 
 .navbar .nav-link {
-  color: rgba(#ffffff, 0.85) !important;
-  font-weight: 500;
-  position: relative;
-  margin: 0 0.15rem;
+  color: $ink !important;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  padding: 0 !important;
+}
+
+.navbar .nav-item + .nav-item {
+  margin-left: 20px;
 }
 
 .navbar .nav-link:hover,
 .navbar .nav-link.active {
-  color: #ffffff !important;
+  color: $green !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.navbar .nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0.5rem;
-  right: 0.5rem;
-  bottom: 0.1rem;
-  height: 2px;
-  background: $accent;
-  border-radius: 2px;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.22s ease;
-}
-
-.navbar .nav-link:hover::after,
-.navbar .nav-link.active::after {
-  transform: scaleX(1);
-}
-
-// Dropdown ("About") menu
 .navbar .dropdown-menu {
-  border: none;
-  box-shadow: 0 12px 32px rgba($teal-dk, 0.18);
-  border-radius: 0.6rem;
-  padding: 0.35rem;
-  margin-top: 0.4rem;
+  border: 1px solid $hairline;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .navbar .dropdown-item {
-  border-radius: 0.4rem;
-  font-weight: 500;
-  padding: 0.5rem 0.9rem;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 400;
 }
 
 .navbar .dropdown-item:hover,
 .navbar .dropdown-item:focus {
   background: $tint;
-  color: $teal;
+  color: $green;
 }
 
-// ---- Page title block ---------------------------------------------------
+// Let the content span the page, with responsive gutters like the large reference sites.
+#quarto-content {
+  max-width: none;
+  width: 100%;
+  margin: 0 auto;
+  padding-left: clamp(30px, 5vw, 90px);
+  padding-right: clamp(30px, 5vw, 90px);
+}
+
 #title-block-header .quarto-title .title,
 .quarto-title-block .title {
-  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
-  font-weight: 600;
-  color: $teal-dk;
-  line-height: 1.15;
-  margin-bottom: 1.4rem;
-  padding-bottom: 0.5rem;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 1rem;
 }
 
-#title-block-header .quarto-title .title::after,
-.quarto-title-block .title::after {
-  content: "";
-  display: block;
-  width: 68px;
-  height: 4px;
-  margin-top: 0.7rem;
-  background: linear-gradient(90deg, $accent, lighten($accent, 12%));
-  border-radius: 2px;
+// The homepage title sits immediately before its hero block.
+#title-block-header:has(+ .hero) .quarto-title .title {
+  color: $green;
 }
 
-// ---- Headings & content -------------------------------------------------
 #quarto-document-content {
-
   h2 {
-    margin-top: 2.4rem;
-    padding-bottom: 0.35rem;
-    border-bottom: 2px solid $hairline;
+    font-size: 1.875rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-top: 2.5rem;
+    margin-bottom: 1.25rem;
   }
 
   h3 {
+    color: $ink;
+    font-size: 1.3125rem;
+    font-weight: 400;
+    line-height: 1.3;
     margin-top: 1.8rem;
-    color: $teal;
+    margin-bottom: 0.35rem;
   }
 
-  h4 {
-    color: $teal-dk;
-  }
+  h4 { color: $ink; }
 
-  // Content links (not buttons): subtle underline that warms on hover
   a:not(.btn) {
-    color: $teal;
-    text-decoration: none;
-    border-bottom: 1px solid rgba($teal, 0.30);
-    transition: color 0.15s ease, border-color 0.15s ease;
+    color: $green;
+    border-bottom: none;
+    text-underline-offset: 3px;
   }
 
-  a:not(.btn):hover {
-    color: $accent;
-    border-bottom-color: $accent;
-  }
+  a:not(.btn):hover { color: $green-dark; }
 
-  // Custom bulleted lists with accent dots
   ul {
-    list-style: none;
-    padding-left: 1.3rem;
+    list-style: disc;
+    padding-left: 1.25rem;
   }
 
-  ul > li {
-    position: relative;
-    margin: 0.35rem 0;
-  }
-
-  ul > li::before {
-    content: "";
-    position: absolute;
-    left: -1.05rem;
-    top: 0.62em;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: $accent;
-  }
+  ul > li { margin: 0.35rem 0; }
 
   blockquote {
-    border-left: 4px solid $accent;
+    border-left: 3px solid $green;
     background: $tint;
-    padding: 0.8rem 1.1rem;
-    border-radius: 0 0.45rem 0.45rem 0;
-    color: #57524a;
+    border-radius: 0;
+    color: $ink;
     margin: 1.4rem 0;
+    padding: 0.8rem 1.1rem;
   }
 }
 
-// ---- Tables (People page shines here) -----------------------------------
+// A plain, line-led table treatment in place of the previous card styling.
 #quarto-document-content table {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  border-radius: 0.6rem;
-  overflow: hidden;
-  background: #ffffff;
-  box-shadow: 0 1px 3px rgba($teal-dk, 0.08), 0 10px 28px rgba($teal-dk, 0.07);
-  margin: 1.6rem 0 2.2rem;
+  border-collapse: collapse;
+  background: $paper;
+  box-shadow: none;
   font-size: 0.94rem;
+  margin: 1.6rem 0 2.2rem;
 }
 
 #quarto-document-content thead th {
-  background: linear-gradient(90deg, $teal-dk, $teal);
-  color: #ffffff;
-  font-family: 'Source Serif 4', Georgia, serif;
+  background: $green;
+  border: 1px solid $green;
+  color: $paper;
+  font-family: inherit;
   font-weight: 600;
-  border: none;
   padding: 0.8rem 1rem;
   text-align: left;
 }
 
 #quarto-document-content tbody td {
-  padding: 0.62rem 1rem;
   border-top: 1px solid $hairline;
+  padding: 0.72rem 1rem;
   vertical-align: top;
 }
 
-#quarto-document-content tbody tr:nth-child(odd) {
-  background: #faf7f1;
-}
+#quarto-document-content tbody tr:hover { background: $tint; }
 
-#quarto-document-content tbody tr:hover {
-  background: #f3ede3;
-}
-
-// ---- Buttons ------------------------------------------------------------
 .btn {
-  border-radius: 2rem;
-  padding: 0.55rem 1.5rem;
+  border-radius: 0;
+  box-shadow: none;
   font-weight: 600;
-  transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
+  padding: 0.65rem 1rem;
 }
 
 .btn-primary {
-  background: $teal;
-  border-color: $teal;
-  box-shadow: 0 4px 14px rgba($teal, 0.28);
+  background: $green;
+  border-color: $green;
 }
 
 .btn-primary:hover {
-  background: $teal-dk;
-  border-color: $teal-dk;
+  background: $green-dark;
+  border-color: $green-dark;
 }
 
 .btn-outline-primary {
-  color: $teal;
-  border-color: $teal;
+  color: $green;
+  border-color: $green;
 }
 
 .btn-outline-primary:hover {
-  background: $teal;
-  border-color: $teal;
-  color: #ffffff;
+  background: $green;
+  border-color: $green;
+  color: $paper;
 }
 
-// ---- Homepage hero + CTA + news cards -----------------------------------
+// A translucent image restores visual texture without competing with the homepage copy.
 .hero {
-  position: relative;
-  padding: 2.4rem 2rem;
-  margin: 0.5rem 0 2rem;
-  border-radius: 0.75rem;
-  overflow: hidden;
   background-image:
-    linear-gradient(rgba($cream, 0.62), rgba($cream, 0.62)),
+    linear-gradient(rgba($paper, 0), rgba($paper, 0)),
     url('pexels-244411608-12361273.jpg');
-  background-size: cover;
   background-position: center;
-  box-shadow: 0 1px 3px rgba($teal-dk, 0.08), 0 12px 30px rgba($teal-dk, 0.10);
+  background-size: cover;
+  box-shadow: none;
+  margin: 0;
+  padding: 4rem 1.5rem 0.5rem;
 }
 
+.hero .lead-tagline { margin-top: 0; }
+.hero > p:last-child { margin-bottom: 0; }
+
+.hero,
 .hero .lead-tagline {
-  margin-top: 0;
-}
-
-.hero > p:last-child {
-  margin-bottom: 0;
+  color: $paper;
+  text-shadow: 0 1px 4px rgba($green-dark, 0.8);
 }
 
 .lead-tagline {
-  font-family: 'Source Serif 4', Georgia, serif;
-  font-size: clamp(1.05rem, 2vw, 1.4rem);
-  font-weight: 500;
-  color: $teal-dk;
-  line-height: 1.4;
-  margin: 0.25rem 0 1.4rem;
-  padding-left: 1rem;
-  border-left: 4px solid $accent;
+  border-left: none;
+  color: $ink;
+  font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.35;
+  margin: 0 0 1.25rem;
+  padding-left: 0;
 }
 
 .cta-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin: 1.6rem 0 2.6rem;
+  margin: 0.75rem 0 2.6rem;
 }
 
 .news-list ul {
+  border-top: 1px solid $hairline;
+  list-style: none;
   padding-left: 0;
 }
 
 .news-list ul > li {
-  background: #ffffff;
-  border: 1px solid $hairline;
-  border-left: 4px solid $accent;
-  border-radius: 0.55rem;
-  padding: 0.9rem 1.15rem;
-  margin: 0.7rem 0;
-  box-shadow: 0 1px 3px rgba($teal-dk, 0.06);
-  transition: box-shadow 0.15s ease, transform 0.12s ease;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid $hairline;
+  box-shadow: none;
+  margin: 0;
+  padding: 1rem 0;
 }
 
-.news-list ul > li:hover {
-  box-shadow: 0 6px 18px rgba($teal-dk, 0.10);
-  transform: translateY(-1px);
-}
-
-.news-list ul > li::before {
-  display: none;
-}
-
-// ---- Table of contents --------------------------------------------------
-nav[role="doc-toc"] > ul li a.active,
-#TOC a.active {
-  color: $accent !important;
-  border-left-color: $accent !important;
-  font-weight: 600;
-}
-
-nav[role="doc-toc"] > ul li a:hover,
-#TOC a:hover {
-  color: $teal !important;
-}
-
-// ---- Footer -------------------------------------------------------------
 .nav-footer {
-  border-top: none;
-  font-size: 0.9rem;
+  border-top: 1px solid $hairline;
+  color: $muted;
+  font-size: 13px;
 }
 
-.nav-footer a {
-  color: lighten($accent, 10%);
+.nav-footer a { color: $green; }
+
+@media (max-width: 720px) {
+  .navbar .navbar-container {
+    min-height: 72px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  #quarto-content {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .navbar .nav-item + .nav-item { margin-left: 0; }
+  .navbar .navbar-nav { gap: 10px 16px; }
+
+  .hero {
+    padding-top: 3rem;
+    padding-bottom: 0.5rem;
+  }
+
+  #title-block-header .quarto-title .title,
+  .quarto-title-block .title { font-size: 1.9rem; }
 }

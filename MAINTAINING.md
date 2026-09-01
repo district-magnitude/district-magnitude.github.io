@@ -179,7 +179,7 @@ Delete (or comment out) its entry in `_quarto.yml` under `navbar:`. You can leav
 ## 5. Changing the look (advanced)
 
 - **Colors, fonts, logo:** edit `_brand.yml` (if present) and `styles.css`.
-- **Site title, theme, table of contents:** edit `_quarto.yml`.
+- **Site title and page-navigation setting:** edit `_quarto.yml`.
 - The theme is `cosmo` from [Bootswatch](https://bootswatch.com/) — you can swap it for
   another theme name in `_quarto.yml`.
 
