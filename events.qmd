@@ -4,23 +4,6 @@ title: "Events"
 
 ## Upcoming
 
-**Representation and Electoral Systems Business Meeting (APSA 2026)**
-
-September 3 (Thursday), 2026, 6:30 to 7:30pm\
-Location: Marriott Copley Place\
-Room: *Marriott, Clarendon*\
-About: In this event, we will report several updates and future directions about this section.\
-Agenda: [Download here](https://docs.google.com/presentation/d/1NEyEVSn4i2S_pFlTIpx7ST4SvQ6rL9_VNAORrYC3WwU/edit?usp=sharing)
-
-**Joint Reception by Representation and Electoral Systems and Political Organizations and Parties (APSA 2026)**
-
-September 4 (Friday), 2026, 7:30pm-9:00pm\
-Boston Marriott Copley Place\
-Room: Salon I\
-About: In this event, we will host a joint reception. Food and beverages will be served.\
-
-![](reception-invite.png)
-
 **Workshop: Electoral Institutions in an Age of Democratic Backsliding**
 
 January 28 (Thursday), 2027\
@@ -35,4 +18,19 @@ Organizers: This event is co-organized by the APSA Representation & Electoral Sy
 
 ## Past events
 
-*No past events are available to date.*
+**Representation and Electoral Systems Business Meeting (APSA 2026)**
+
+September 3 (Thursday), 2026, 6:30 to 7:30pm\
+Location: Marriott Copley Place\
+Room: *Marriott, Clarendon*\
+About: In this event, we will report several updates and future directions about this section.\
+Agenda: [Download here](https://docs.google.com/presentation/d/1NEyEVSn4i2S_pFlTIpx7ST4SvQ6rL9_VNAORrYC3WwU/edit?usp=sharing)
+
+**Joint Reception by Representation and Electoral Systems and Political Organizations and Parties (APSA 2026)**
+
+September 4 (Friday), 2026, 7:30pm-9:00pm\
+Boston Marriott Copley Place\
+Room: Salon I\
+About: In this event, we will host a joint reception. Food and beverages will be served.
+
+![](reception-invite.png)
