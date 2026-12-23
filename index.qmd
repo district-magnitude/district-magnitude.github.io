@@ -17,11 +17,11 @@ Representation and Electoral Systems is a global community that promotes the res
 ### News and announcements
 
 ::: news-list
-- **August 2026** — We call for papers for an [upcoming workshop](https://forms.gle/TjMkwHW9bGDJb8KBA). For more, visit [Events](events.qmd).
+- **December 2026** — We are organizing a [mini-conference](https://www.dropbox.com/scl/fi/u38xve298iog35uegiiyu/APSA-2027-Mini-Conference-Representation-and-Electoral-Systems.pdf?rlkey=mvy4cwqyncdebluzviqdajdq4&st=n7wyj3la&dl=0) at the 2027 APSA Annual Meeting. Please submit the [form](https://t.co/51eEsAnG0D) if you are interested!
+
+- **August 2026** — We will co-host [Electoral Institutions in an Age of Democratic Backsliding](events.qmd#upcoming), a workshop at Waseda University in Tokyo on January 28, 2027.
 
 - **July 2026** — We will host a joint reception and business meeting during the American Political Science Association Annual Meeting. For more, visit [Events](events.qmd).
-
-- **June 2026** — We are soft launching our mailing list district-magnitude (DM). For more, see [Connect](connect.qmd).
 :::
 
 ### About this website
